@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# sigmaos-ncat — ncat listener/client helper for SigmaOS.
+# TCP/UDP listeners, file transfer, SSL, exec-on-connect.
+# Inspired by ncat(1), netcat, and socat-style relays.
+#
+# Commands:
+#   sigmaos-ncat listen PORT [--udp]          Listen on PORT
+#   sigmaos-ncat listen PORT --exec CMD       Execute CMD per connection
+#   sigmaos-ncat send HOST PORT < FILE        Send file/stdin to HOST:PORT
+#   sigmaos-ncat recv HOST PORT OUT           Receive to OUT
+#   sigmaos-ncat ssl LISTEN PORT              SSL listener (needs --ssl)
+#   -h, --help                                Show this help
+#
+# Requires ncat (nmap suite). Exit code: 0 ok, 1 usage, 2 ncat missing.
+
+set -u
+PROG="sigmaos-ncat"
+NCAT="${SIGMAOS_NCAT:-ncat}"
+NC="${SIGMAOS_NC:-nc}"
+TIMEOUT="${SIGMAOS_NCAT_TIMEOUT:-30}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  listen PORT [--udp] [--exec CMD]   Listen (exec per connection)
+  send HOST PORT                     Pipe stdin to HOST:PORT
+  recv HOST PORT OUT                 Receive stream to OUT file
+  ssl LISTEN PORT                    SSL listener (--ssl flag to ncat)
+  -h, --help                         Show this help
+EOF
+}
+
+pick() {
+    command -v "$NCAT" >/dev/null 2>&1 && { echo "$NCAT"; return 0; }
+    command -v "$NC" >/dev/null 2>&1 && { echo "$NC"; return 0; }
+    return 1
+}
+have() { pick >/dev/null 2>&1 || { echo "$PROG: neither ncat nor nc installed" >&2; return 2; }; }
+
+cmd_listen() {
+    have || return 2
+    local port="${1:-}" udp=0 exec_cmd=""
+    shift || true
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --udp) udp=1; shift ;;
+            --exec) exec_cmd="${2:-}"; shift 2 ;;
+            *) shift ;;
+        esac
+    done
+    [[ -n "$port" ]] || { echo "Usage: $PROG listen PORT [--udp] [--exec CMD]" >&2; return 1; }
+    local bin; bin=$(pick)
+    if [[ -n "$exec_cmd" ]]; then
+        exec "$bin" -l -p "$port" ${udp:+-u} -e "$exec_cmd"
+    else
+        exec "$bin" -l -p "$port" ${udp:+-u}
+    fi
+}
+
+cmd_send() {
+    have || return 2
+    local h="${1:-}" p="${2:-}"
+    [[ -n "$h" && -n "$p" ]] || { echo "Usage: $PROG send HOST PORT" >&2; return 1; }
+    local bin; bin=$(pick)
+    timeout "$TIMEOUT" "$bin" "$h" "$p"
+}
+
+cmd_recv() {
+    have || return 2
+    local h="${1:-}" p="${2:-}" out="${3:-}"
+    [[ -n "$h" && -n "$p" && -n "$out" ]] || {
+        echo "Usage: $PROG recv HOST PORT OUT" >&2; return 1; }
+    local bin; bin=$(pick)
+    timeout "$TIMEOUT" "$bin" "$h" "$p" > "$out" && echo "received -> $out"
+}
+
+cmd_ssl() {
+    have || return 2
+    local port="${1:-}"
+    [[ -n "$port" ]] || { echo "Usage: $PROG ssl LISTEN PORT" >&2; return 1; }
+    command -v "$NCAT" >/dev/null 2>&1 || {
+        echo "$PROG: ssl mode needs ncat (nc lacks --ssl)" >&2; return 2; }
+    exec "$NCAT" --ssl -l -p "$port"
+}
+
+case "${1:-}" in
+    listen) shift; cmd_listen "$@" ;;
+    send)   shift; cmd_send "$@" ;;
+    recv)   shift; cmd_recv "$@" ;;
+    ssl)    shift; cmd_ssl "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")     usage >&2; exit 1 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
