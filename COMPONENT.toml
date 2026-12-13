@@ -1,9 +1,9 @@
 [component]
 name = "sigmaos-ncat"
 kind = "tool"
-version = "0.1.0"
+version = "0.2.0"
 license = "GPL-3.0-or-later"
-description = "ncat listener/client helper for TCP/UDP, file transfer, SSL"
+description = "ncat listener/client helper for TCP/UDP, file transfer, TLS"
 
 [component.metadata]
 category = "sigmaos"
@@ -14,6 +14,18 @@ docs = "github-wiki"
 provides = ["netcat"]
 depends_on = ["ncat"]
 
+[capabilities]
+listen_tcp = true
+listen_udp = true
+connect_tcp = true
+connect_udp = true
+send_file = true
+receive_file = true
+tls = true
+
+[cross_references]
+SigmaOS-ISO = "https://github.com/AaryanSinghChauhan09/SigmaOS-ISO"
+
 [maturity]
 status = "Beta"
-test_evidence = "Manual CLI verification; see script --help"
+test_evidence = "cargo test -- all unit, integration, and property-based tests pass"

@@ -1,11 +1,74 @@
 # SigmaOS-ncat
 
-ncat listener/client helper for TCP/UDP, file transfer, SSL.
+Async TCP/UDP listener, client, and file-transfer tool for the SigmaOS component fleet. Built on [tokio](https://tokio.rs/) with optional TLS via [rustls](https://github.com/rustls/rustls).
 
-## Usage
+## Quick start
 
 ```sh
-./sigmaos-ncat --help
+cargo build --release
+alias ncat="./target/release/sigmaos-ncat"
 ```
 
-Part of the SigmaOS component fleet. See the repository wiki for documentation.
+### Listen (TCP)
+
+```sh
+ncat listen --host 0.0.0.0 --port 4444
+```
+
+### Connect (TCP)
+
+```sh
+ncat connect 127.0.0.1 4444
+```
+
+### Send a file
+
+```sh
+# Terminal 1 — receiver
+ncat receive --port 5555 --out /tmp/received.bin
+
+# Terminal 2 — sender
+ncat send 127.0.0.1 5555 /path/to/file.bin
+```
+
+Output:
+```
+sent 10240 bytes
+received 10240 bytes
+```
+
+### UDP mode
+
+```sh
+ncat listen --port 4444 --udp
+ncat connect 127.0.0.1 4444 --udp
+```
+
+### TLS
+
+Connect with TLS certificate verification (uses system trust store):
+
+```sh
+ncat connect example.com 443 --tls
+```
+
+Skip verification (for testing only — never use in production):
+
+```sh
+ncat connect 127.0.0.1 8443 --tls --tls-insecure
+```
+
+> **Note:** TLS support requires the `tls` feature (enabled by default). Build without it via `cargo build --no-default-features`.
+
+## Log level
+
+Set `SIGMAOS_LOG` to control tracing output:
+
+```sh
+SIGMAOS_LOG=debug ncat listen --port 4444
+```
+
+## See Also
+
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — SigmaOS system image builder
+- [Wiki](../../wiki) — Architecture, development guide, and changelog

@@ -1,18 +1,16 @@
-# SigmaOS-ncat
+# SigmaOS-ncat Wiki
 
-ncat listener/client helper for TCP/UDP, file transfer, SSL
+Welcome to the SigmaOS-ncat documentation.
 
-## Overview
+SigmaOS-ncat is an async TCP/UDP listener, client, and file-transfer tool built with tokio and optional rustls TLS support.
 
-`SigmaOS-ncat` is a SigmaOS component repository. It follows the fleet-wide
-engineering principles: single responsibility, fail-fast errors, secure
-defaults, tested code, and SigmaOS identity only.
+## Pages
 
-## Component Contract
+- [Architecture](Architecture.md) — crate structure, public API, data flow
+- [Development](Development.md) — build, test, and contribution guide
+- [Changelog](Changelog.md) — release history
 
-See `COMPONENT.toml` for the machine-readable contract (`provides`,
-`depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
+## Quick links
 
-## See Also
-
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
+- [README](../README.md) — quick-start examples
+- [COMPONENT.toml](../COMPONENT.toml) — SigmaOS component metadata
