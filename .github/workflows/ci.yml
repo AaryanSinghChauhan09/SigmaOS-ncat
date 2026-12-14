@@ -88,3 +88,6 @@ jobs:
         run: cargo install cargo-audit --locked
       - name: cargo audit
         run: cargo audit
+
+      - name: Smoke tests
+        run: bash tests/smoke.sh
