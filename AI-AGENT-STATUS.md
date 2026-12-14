@@ -7,17 +7,17 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-ncat
-- **Description:** ncat listener/client helper for TCP/UDP, file transfer, SSL
-- **Implementation:** Shell tool(s): sigmaos-ncat
-- **Language:** shell · **Maturity:** Beta
+- **Description:** ncat listener/client helper for TCP/UDP, file transfer, TLS
+- **Implementation:** Rust crate — 2 source file(s), ~534 LOC
+- **Language:** rust · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** test: add smoke tests (syntax, help output, unknown-command rejection) (2026-12-14)
+- **Last commit:** ci: run tests/smoke.sh smoke suite (2026-12-14)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-ncat.git
-- **Unpushed commits:** 1
+- **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** netcat
