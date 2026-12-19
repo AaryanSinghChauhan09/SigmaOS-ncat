@@ -1,6 +1,6 @@
 ---
 name: sigmaos-ncat-maintenance
-description: Maintain SigmaOS-ncat (sigmaos): ncat listener/client helper for TCP/UDP, file transfer, TLS
+description: "Maintain SigmaOS-ncat (sigmaos): ncat listener/client helper for TCP/UDP, file transfer, TLS"
 ---
 
 # SigmaOS-ncat Maintenance & Parity Skill
