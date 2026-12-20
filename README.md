@@ -71,4 +71,4 @@ SIGMAOS_LOG=debug ncat listen --port 4444
 ## See Also
 
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — SigmaOS system image builder
-- [Wiki](../../wiki) — Architecture, development guide, and changelog
+- [Wiki](wiki/Home.md) — Architecture, development guide, and changelog
