@@ -1,58 +1,96 @@
 ---
 name: sigmaos-ncat-maintenance
-description: "Maintain SigmaOS-ncat (sigmaos): ncat listener/client helper for TCP/UDP, file transfer, TLS"
+description: Maintenance rules, current status, competitor gap analysis, and verification gates for SigmaOS-ncat.
 ---
 
-# SigmaOS-ncat Maintenance & Parity Skill
+# SigmaOS-ncat — Component Maintenance Skill
 
-Use this skill whenever modifying `SigmaOS-ncat` code, manifests, tests, or documentation.
+Use this skill whenever modifying `SigmaOS-ncat` code, tests, manifests, or documentation.
 
-## 1. Current Component Status (Observed)
+## 1. Component Identity
 
-- **Component:** `SigmaOS-ncat` · **Version:** `0.2.0` · **Category:** `sigmaos` · **Maturity:** `Beta`
-- **Primary Language:** `Rust` · **Source Files:** 2 (467 non-empty LOC) · **Dedicated Test Files:** 3
-- **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
-- **Provides:** `netcat`
-- **Depends On:** `ncat`
-- **Test Evidence:** cargo test -- all unit, integration, and property-based tests pass
-- **Next Milestone:** Maintain test parity and close open competitor gaps
+| Field | Value |
+|-------|-------|
+| **Name** | `SigmaOS-ncat` |
+| **Kebab** | `ncat` |
+| **Description** | ncat listener/client helper for TCP/UDP, file transfer, TLS |
+| **Version** | 0.2.0 |
+| **Kind** | tool |
+| **Category** | Utilities |
+| **Language** | unknown |
+| **License** | GPL-3.0-or-later |
+| **Tier** | Not recorded |
+| **Provides** | "netcat" |
+| **Depends on** | "ncat" |
 
-## 2. Source of Truth
+## 2. Current Status
 
-- `COMPONENT.toml`: component contract (`provides`, `depends_on`), version, and maturity.
-- `STATUS.md` & `wiki/`: current working status, connections, and dated roadmap.
-- `tools-sigmaos.sh`: fleet interconnect hook.
-- Key source files: `src/lib.rs`, `src/main.rs`
+- **Working State:** Not recorded
+- **Maturity:** Not recorded
+- **Test Evidence:** Not recorded
+- **Next Milestone:** Not recorded
+- **CI Workflows:** Not recorded
+- **Git State:** Not recorded
 
-## 3. Domain Rules & Open-Source OS Parity (Networking, IPC & Protocols)
+## 3. Rules & Guidelines
 
-- **Competitor Parity Benchmarks (Internal Reference Only):** NetworkManager, systemd-networkd, iproute2, OpenBSD pf, WireGuard, Redox scheme IPC, D-Bus.
-- **SigmaOS Core Mandates:**
-  - **No Demo & No Stub:** ship real, tested code; never leave `todo!()` or dummy outputs.
-  - **SigmaOS Identity Only:** never leak upstream/external project names into shipped code, comments, or UI. Maintain `GPL-3.0-or-later`.
-  - **SOLID, GRASP & Systems Discipline:** Single Responsibility, Interface Segregation, Separation of Mechanism & Policy, Fail-Fast, Secure Defaults, DRY/KISS/YAGNI.
-  - **Git & Security Hygiene:** single `main` branch (feature branches only for isolated tests, merged after passing), zero hardcoded secrets, no stale tags/releases.
-- **Domain-Specific Rules:**
-  - Bound all buffers, timeouts, and retry backoffs; never block event loops on unbounded I/O.
-  - Validate hostnames, IPv4/IPv6 literals, ports, and URLs strictly before socket or config operations.
-  - Use explicit typed errors and structured diagnostics without leaking credentials in connection strings.
-  - Ensure protocol parsers handle truncated, malformed, and adversarial payloads safely.
+### 3.1 Non-Negotiable Directives (all SigmaOS repos)
 
-## 4. Known Gaps & Competitor Parity Checklist
+- **SigmaOS Identity Only:** No upstream distro names, trademarks, or project references in shipped code, CLI output, comments, or UI strings. Internal skills and gap matrices may name competitors for benchmarking only.
+- **No Demo, No Stub:** Every scaffold, `todo!()`, `unimplemented!()`, or dummy output must be real, tested, production-ready code before the work is considered done.
+- **No Unsafe Code:** Rust crates enforce `#![forbid(unsafe_code)]` at the crate root. Exceptions only for kernel/driver/FFI crates with explicit, justified, reviewed `unsafe` blocks.
+- **GPL-3.0-or-later:** All SigmaOS components carry `GPL-3.0-or-later`. Never introduce an incompatible license or strip license headers.
+- **Zero Hardcoded Secrets:** No API keys, tokens, passwords, or private keys in source, configuration files, or logs. Use environment variables or `SigmaOS-secret-manager`.
 
-- [ ] Cover protocol/config parsing and timeout/malformed-packet failure paths with offline unit tests.
-- [ ] Verify `--json` status output and deterministic exit codes.
-- [ ] Document swappable network/firewall backend contracts.
+### 3.2 Component-Specific Rules
 
-## 5. Mandatory Verification Gate
+### Component-Specific Rules
+<Add domain-specific rules for this component's area of operation.>
 
-Run these checks before committing or marking any change done (never report a check as passing unless run on the final tree):
+
+### 3.3 Build & Test Commands
 
 ```sh
-cargo fmt --all -- --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo build
-cargo test
+./tools-sigmaos.sh check
 ```
 
-When `[contract]` (`provides` or `depends_on`) changes, also run `make verify` in `SigmaOS`.
+## 4. Competitor Gap Analysis
+
+Compare this component against open-source operating system equivalents. Never surface competitor names in shipped code or UI — use them only in internal skills, gap matrices, and wiki benchmarks.
+
+| Competitor OS | Equivalent Feature | SigmaOS Status | Gap | Action |
+|---------------|-------------------|----------------|-----|--------|
+| GNU coreutils | CLI utilities | Multiple repos exist | `--json` output, deterministic exit codes | Add `--json` to all CLI tools |
+
+## 5. Verification Gate (before any commit)
+
+```sh
+./tools-sigmaos.sh check
+```
+
+For `[contract]` (`provides` / `depends_on`) changes, also run:
+```sh
+make verify   # in sigmaos-work/SigmaOS/
+```
+
+## 6. Fleet Sync Requirements
+
+- Keep `COMPONENT.toml` truthful: `description` must not be a placeholder, `provides` and `depends_on` must be accurate.
+- Keep `AGENTS.md` current — must reference this skill and build/test commands.
+- Keep `tools-sigmaos.sh` functional (`info`, `test`, `build`, `check`, `status` commands).
+- Keep `wiki/` free of `$comp` placeholders; sync to GitHub Wiki (`SigmaOS.wiki.git`).
+- Keep `STATUS.md` dated and accurate.
+- Run `make verify` in `sigmaos-work/SigmaOS/` when `[contract]` fields change.
+
+## 7. How to Apply This Skill
+
+AI agents must load this skill before modifying `SigmaOS-ncat`:
+
+```
+Load: ~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md
+Load: ~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md
+Load: .agents/skills/sigmaos-ncat-maintenance/SKILL.md
+Load: skills/sigmaos-ncat-maintenance/SKILL.md   (alternate path)
+```
+
+For domain-specific rules (Debian packaging, kernel development, desktop GUI, network protocols, security/auth, storage/filesystem), also load the matching domain skill from `~/.agents/skills/`.
