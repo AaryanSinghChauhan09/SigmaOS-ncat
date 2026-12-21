@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-ncat
 - **Description:** ncat listener/client helper for TCP/UDP, file transfer, TLS
-- **Implementation:** Rust crate — 2 source file(s), ~534 LOC + shell tool(s): `sigmaos-ncat`
+- **Implementation:** Rust — 4 source file(s), ~765 LOC + 2 shell script(s), ~111 LOC + shell tool(s): `sigmaos-ncat`
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: add cargo gate for Rust crate alongside shell tool (2026-12-21)
