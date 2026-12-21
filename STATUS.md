@@ -9,7 +9,7 @@
 - **Component Metadata:** Name `sigmaos-ncat` · Version `0.1.0` · Kind `tool` · Category `sigmaos`
 - **Declared Maturity:** `Beta` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
 - **Test Evidence:** Manual CLI verification; see script --help
-- **Next Milestone:** Not recorded in COMPONENT.toml
+- **Next Milestone:** Tracked under `## What's next` below
 - **Primary Language & Build:** `Shell / Config` (no build manifest)
 - **Codebase Footprint:** 1 source file(s), 57 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: No
 - **CI Workflows:** `ci.yml`
