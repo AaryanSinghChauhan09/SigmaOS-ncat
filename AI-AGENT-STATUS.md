@@ -8,16 +8,16 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-ncat
 - **Description:** ncat listener/client helper for TCP/UDP, file transfer, TLS
-- **Implementation:** Rust crate — 2 source file(s), ~534 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~534 LOC + shell tool(s): `sigmaos-ncat`
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
+- **Last commit:** docs(readme): fix broken relative See Also links to GitHub URLs (2026-12-20)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-ncat.git
-- **Unpushed commits:** 0
+- **Unpushed commits:** 1
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** netcat
