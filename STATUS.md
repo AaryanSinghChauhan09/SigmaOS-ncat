@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** ncat listener/client helper for TCP/UDP, file transfer, SSL
+- **Description:** ncat listener/client helper for TCP/UDP, file transfer, TLS
 - **Working State:** **Implemented (Tests Missing/Unverified)**
 - **Component Metadata:** Name `sigmaos-ncat` · Version `0.1.0` · Kind `tool` · Category `sigmaos`
 - **Declared Maturity:** `Beta` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
