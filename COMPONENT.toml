@@ -12,8 +12,7 @@ docs = "github-wiki"
 
 [contract]
 provides = ["netcat"]
-depends_on = ["ncat"]
-
+depends_on = []
 [capabilities]
 listen_tcp = true
 listen_udp = true
