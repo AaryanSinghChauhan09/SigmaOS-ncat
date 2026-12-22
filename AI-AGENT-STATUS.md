@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 4 source file(s), ~765 LOC + 2 shell script(s), ~111 LOC + shell tool(s): `sigmaos-ncat`
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(status): add generated What's-next block (maturity + milestone) (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** ci: add least-privilege permissions (contents: read) (2026-12-22)
+- **Working tree:** clean
 
 ## Connection status
 
