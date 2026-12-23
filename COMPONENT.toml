@@ -2,6 +2,7 @@
 name = "SigmaOS-ncat"
 kind = "tool"
 version = "0.2.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 description = "ncat listener/client helper for TCP/UDP, file transfer, TLS"
 
