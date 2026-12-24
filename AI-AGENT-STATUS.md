@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 4 source file(s), ~765 LOC + 2 shell script(s), ~111 LOC + shell tool(s): `sigmaos-ncat`
 - **Language:** rust · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** chore(manifest): backfill language field (2026-12-23)
-- **Working tree:** clean
+- **Last commit:** skills: add Kali Linux benchmarks to parity skill (2026-12-24)
+- **Working tree:** 2 uncommitted change(s)
 
 ## Connection status
 
