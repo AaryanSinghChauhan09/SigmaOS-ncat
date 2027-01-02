@@ -1,6 +1,6 @@
 ## SigmaOS-ncat
 
-- [Home](Home.md) — SigmaOS-ncat Wiki
+- [Home](Home.md)
 - [Architecture](Architecture.md) — Architecture
 - [Changelog](Changelog.md) — Changelog
 - [Development](Development.md) — Development Guide

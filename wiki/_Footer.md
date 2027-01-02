@@ -1,0 +1,1 @@
+**SigmaOS-ncat** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-ncat) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-ncat/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
