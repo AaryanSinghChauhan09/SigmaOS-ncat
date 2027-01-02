@@ -4,6 +4,7 @@
 - [Architecture](Architecture.md) — Architecture
 - [Changelog](Changelog.md) — Changelog
 - [Development](Development.md) — Development Guide
+- [Development-Plan](Development-Plan.md) — SigmaOS-ncat — Development Plan
 - [ncat_Wiki](ncat_Wiki.md) — SigmaOS-ncat Component Wiki
 
 ## Fleet
